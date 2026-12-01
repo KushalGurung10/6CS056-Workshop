@@ -68,8 +68,20 @@ class StudentController extends Controller
     private function rules($student = null): array
     {
         return [
-            'name' => 'required|string|max:255|unique:students,name,' . ($student?->id ?? 'NULL'),
-            'email' => 'required|email|max:255|unique:students,email,' . ($student?->id ?? 'NULL'),
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('students', 'name')->ignore($student?->id),
+            ],
+
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('students', 'email')->ignore($student?->id),
+            ],
+
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string',
             'date_of_birth' => 'nullable|date',
