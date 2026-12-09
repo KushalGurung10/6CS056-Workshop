@@ -108,8 +108,9 @@ class StudentController extends Controller
         // Get total number of students
         $total = $query->count();
 
-        // Apply pagination
+        // Apply pagination in ascending ID order
         $students = $query
+            ->orderBy('id', 'asc')
             ->skip(($page - 1) * $perPage)
             ->take($perPage)
             ->get();

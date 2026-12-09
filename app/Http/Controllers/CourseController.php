@@ -87,23 +87,35 @@ class CourseController extends Controller
     }
     public function search(Request $request)
     {
-        // Get the search value
         $search = $request->input('search', '');
+        $page = max(1, (int) $request->input('page', 1));
 
-        // Build the course query
+        $perPage = 10;
+
         if ($request->user()->role === 'admin') {
             $query = Course::query();
         } else {
             $query = $request->user()->courses();
         }
 
-        // Search courses by name
+        if ($search) {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $total = $query->count();
+
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
         $courses = $query
-            ->where('name', 'like', '%' . $search . '%')
             ->latest()
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
             ->get();
 
-        // Return courses as JSON
-        return response()->json($courses);
+        return response()->json([
+            'courses' => $courses,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
     }
 }

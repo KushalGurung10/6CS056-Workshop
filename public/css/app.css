@@ -143,3 +143,64 @@ th, td {
     border: 1px solid #ccc;
     border-radius: 5px;
 }
+
+/* Pagination buttons */
+#student-pagination,
+#course-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#student-pagination button,
+#course-pagination button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#student-pagination button:hover:not(:disabled),
+#course-pagination button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+#student-pagination button:disabled,
+#course-pagination button:disabled {
+    background-color: #9ca3af;
+    color: #f3f4f6;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#student-page,
+#course-page {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Add space between table and pagination */
+#student-pagination,
+#course-pagination {
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+/* Keep pagination separate and stable below the table */
+#student-pagination,
+#course-pagination {
+    min-height: 65px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    clear: both;
+}
