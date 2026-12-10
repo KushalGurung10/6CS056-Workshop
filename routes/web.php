@@ -33,7 +33,7 @@ Route::middleware('auth')->group(function () {
         [CourseController::class, "search"]
     )->name("courses.search");
 
-    Route::resource('courses', 'App\\Http\\Controllers\\CourseController');
+    Route::resource('courses', CourseController::class);
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');

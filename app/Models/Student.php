@@ -26,4 +26,4 @@ class Student extends Model
     {
         return Attribute::get(fn () => $this->date_of_birth?->age);
     }
-}
+} 

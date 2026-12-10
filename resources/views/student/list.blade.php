@@ -4,56 +4,74 @@
 
 @section('content')
 
-<h1>Students</h1>
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Students</h1>
 
-<a href="{{ route('students.create') }}" class="btn">
+<a href="{{ route('students.create') }}"
+    class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 cursor-pointer">
     Create Student
 </a>
 
-<div class="form-group">
+<div class="my-4">
 
-    <label for="student-search">Search Students</label>
+    <label for="student-search" class="block mb-1 font-medium text-gray-700">
+        Search Students
+    </label>
 
     <input
         type="search"
         id="student-search"
-        placeholder="Search students...">
+        placeholder="Search students..."
+        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
 
 </div>
 
-<table>
+<div class="overflow-x-auto">
 
-    <thead>
+    <table class="w-full border-collapse border border-gray-300">
 
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Actions</th>
-        </tr>
+        <thead class="bg-gray-800 text-white">
 
-    </thead>
+            <tr>
+                <th class="border border-gray-300 px-4 py-3 text-left">ID</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Name</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Email</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Phone</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Actions</th>
+            </tr>
 
-    <tbody id="student-table-body">
+        </thead>
 
-        <tr>
-            <td colspan="5">Loading students...</td>
-        </tr>
+        <tbody id="student-table-body" class="bg-white">
 
-    </tbody>
+            <tr>
+                <td colspan="5" class="border border-gray-300 px-4 py-3 text-center">
+                    Loading students...
+                </td>
+            </tr>
 
-</table>
+        </tbody>
 
-<div id="student-pagination">
+    </table>
 
-    <button type="button" id="student-previous" disabled>
+</div>
+
+<div id="student-pagination" class="flex items-center gap-4 mt-4">
+
+    <button
+        type="button"
+        id="student-previous"
+        disabled
+        class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed">
         Previous
     </button>
 
     <span id="student-page">Page 1 of 1</span>
 
-    <button type="button" id="student-next" disabled>
+    <button
+        type="button"
+        id="student-next"
+        disabled
+        class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed">
         Next
     </button>
 
@@ -123,7 +141,7 @@
 
             document.querySelector('#student-table-body').innerHTML = `
                 <tr>
-                    <td colspan="5">
+                    <td colspan="5" class="border border-gray-300 px-4 py-3 text-center">
                         Unable to load students. Please try again.
                     </td>
                 </tr>
@@ -140,7 +158,9 @@
 
             return `
                 <tr>
-                    <td colspan="5">No students found.</td>
+                    <td colspan="5" class="border border-gray-300 px-4 py-3 text-center">
+                        No students found.
+                    </td>
                 </tr>
             `;
         }
@@ -152,24 +172,34 @@
         data.students.forEach(student => {
 
             studentTableRows += `
-                <tr>
-                    <td>${student.id}</td>
+                <tr class="hover:bg-gray-50">
 
-                    <td>${student.name}</td>
+                    <td class="border border-gray-300 px-4 py-3">${student.id}</td>
 
-                    <td>${student.email}</td>
+                    <td class="border border-gray-300 px-4 py-3">${student.name}</td>
 
-                    <td>${student.phone ?? ''}</td>
+                    <td class="border border-gray-300 px-4 py-3">${student.email}</td>
 
-                    <td>
-                        <a href="/students/${student.id}">View</a>
+                    <td class="border border-gray-300 px-4 py-3">${student.phone ?? ''}</td>
 
-                        <a href="/students/${student.id}/edit">Edit</a>
+                    <td class="border border-gray-300 px-4 py-3">
+
+                        <a
+                            href="/students/${student.id}"
+                            class="text-blue-600 hover:text-blue-800">
+                            View
+                        </a>
+
+                        <a
+                            href="/students/${student.id}/edit"
+                            class="text-green-600 hover:text-green-800 ml-2">
+                            Edit
+                        </a>
 
                         <form
                             action="/students/${student.id}"
                             method="POST"
-                            class="inline-form"
+                            class="inline"
                             onsubmit="return confirm('Are you sure you want to delete this student?')">
 
                             <input
@@ -182,11 +212,14 @@
                                 name="_method"
                                 value="DELETE">
 
-                            <button type="submit" class="btn">
+                            <button
+                                type="submit"
+                                class="bg-red-600 text-white px-3 py-1 rounded-lg hover:bg-red-700 cursor-pointer ml-2">
                                 Delete
                             </button>
 
                         </form>
+
                     </td>
                 </tr>
             `;

@@ -10,7 +10,9 @@ $course = $course ?? new \App\Models\Course(['is_active' => true]);
 <x-form-textarea
     name="description"
     label="Description"
-    :value="$course->description" />
+    :value="$course->description"
+    rows="4"
+    placeholder="Enter course description..." />
 
 <x-form-input
     name="duration"
@@ -27,11 +29,18 @@ $course = $course ?? new \App\Models\Course(['is_active' => true]);
     min="0"
     :value="$course->fee" />
 
-<div class="form-group">
+<div class="mb-4">
 
-    <label for="difficulty">Difficulty</label>
+    <label
+        for="difficulty"
+        class="block mb-1 font-medium text-gray-700">
+        Difficulty
+    </label>
 
-    <select id="difficulty" name="difficulty">
+    <select
+        id="difficulty"
+        name="difficulty"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2 bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
 
         @foreach(['Easy', 'Medium', 'Hard'] as $level)
 
@@ -44,12 +53,12 @@ $course = $course ?? new \App\Models\Course(['is_active' => true]);
     </select>
 
     @error('difficulty')
-    <p class="error">{{ $message }}</p>
+    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
     @enderror
 
 </div>
 
-<div class="form-group checkbox">
+<div class="mb-4 flex items-center gap-2">
 
     <input type="hidden" name="is_active" value="0">
 
@@ -58,9 +67,12 @@ $course = $course ?? new \App\Models\Course(['is_active' => true]);
         id="is_active"
         name="is_active"
         value="1"
+        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
         @checked(old('is_active', $course->is_active))
     >
 
-    <label for="is_active">Active</label>
+    <label for="is_active" class="font-medium text-gray-700">
+        Active
+    </label>
 
 </div>

@@ -4,48 +4,76 @@
 
 @section('content')
 
-<h1>Courses</h1>
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Courses</h1>
 
-<a href="{{ route('courses.create') }}" class="btn">Create Course</a>
+<a href="{{ route('courses.create') }}"
+    class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 cursor-pointer">
+    Create Course
+</a>
 
-<div class="form-group">
-    <label for="course-search">Search Courses</label>
+<div class="my-4">
+
+    <label for="course-search" class="block mb-1 font-medium text-gray-700">
+        Search Courses
+    </label>
 
     <input
         type="search"
         id="course-search"
-        placeholder="Search by course name...">
+        placeholder="Search by course name..."
+        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+
 </div>
 
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Duration</th>
-            <th>Fee(Rs.)</th>
-            <th>Difficulty</th>
-            <th>Active</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+<div class="overflow-x-auto">
 
-    <tbody id="course-results">
-        <tr>
-            <td colspan="7">Loading courses...</td>
-        </tr>
-    </tbody>
-</table>
+    <table class="w-full border-collapse border border-gray-300">
 
-<div id="course-pagination">
+        <thead class="bg-gray-800 text-white">
 
-    <button type="button" id="course-previous" disabled>
+            <tr>
+                <th class="border border-gray-300 px-4 py-3 text-left">ID</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Name</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Duration</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Fee (Rs.)</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Difficulty</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Active</th>
+                <th class="border border-gray-300 px-4 py-3 text-left">Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="course-results" class="bg-white">
+
+            <tr>
+                <td colspan="7" class="border border-gray-300 px-4 py-3 text-center">
+                    Loading courses...
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div id="course-pagination" class="flex items-center gap-4 mt-4">
+
+    <button
+        type="button"
+        id="course-previous"
+        disabled
+        class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed">
         Previous
     </button>
 
     <span id="course-page">Page 1 of 1</span>
 
-    <button type="button" id="course-next" disabled>
+    <button
+        type="button"
+        id="course-next"
+        disabled
+        class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed">
         Next
     </button>
 
@@ -116,7 +144,7 @@
 
             courseResults.innerHTML = `
                 <tr>
-                    <td colspan="7">
+                    <td colspan="7" class="border border-gray-300 px-4 py-3 text-center">
                         Unable to load courses. Please try again.
                     </td>
                 </tr>
@@ -133,7 +161,9 @@
 
             courseResults.innerHTML = `
                 <tr>
-                    <td colspan="7">No courses found.</td>
+                    <td colspan="7" class="border border-gray-300 px-4 py-3 text-center">
+                        No courses found.
+                    </td>
                 </tr>
             `;
 
@@ -155,28 +185,38 @@
             ?.getAttribute('content');
 
         return `
-            <tr>
-                <td>${course.id}</td>
+            <tr class="hover:bg-gray-50">
 
-                <td>${course.name}</td>
+                <td class="border border-gray-300 px-4 py-3">${course.id}</td>
 
-                <td>${course.duration} weeks</td>
+                <td class="border border-gray-300 px-4 py-3">${course.name}</td>
 
-                <td>Rs. ${Number(course.fee).toFixed(2)}</td>
+                <td class="border border-gray-300 px-4 py-3">${course.duration} weeks</td>
 
-                <td>${course.difficulty}</td>
+                <td class="border border-gray-300 px-4 py-3">Rs. ${Number(course.fee).toFixed(2)}</td>
 
-                <td>${course.is_active ? 'Yes' : 'No'}</td>
+                <td class="border border-gray-300 px-4 py-3">${course.difficulty}</td>
 
-                <td>
-                    <a href="/courses/${course.id}">View</a>
+                <td class="border border-gray-300 px-4 py-3">${course.is_active ? 'Yes' : 'No'}</td>
 
-                    <a href="/courses/${course.id}/edit">Edit</a>
+                <td class="border border-gray-300 px-4 py-3">
+
+                    <a
+                        href="/courses/${course.id}"
+                        class="text-blue-600 hover:text-blue-800">
+                        View
+                    </a>
+
+                    <a
+                        href="/courses/${course.id}/edit"
+                        class="text-green-600 hover:text-green-800 ml-2">
+                        Edit
+                    </a>
 
                     <form
                         action="/courses/${course.id}"
                         method="POST"
-                        class="inline-form"
+                        class="inline"
                         onsubmit="return confirm('Are you sure you want to delete this course?')">
 
                         <input
@@ -189,11 +229,14 @@
                             name="_method"
                             value="DELETE">
 
-                        <button type="submit" class="btn">
+                        <button
+                            type="submit"
+                            class="bg-red-600 text-white px-3 py-1 rounded-lg hover:bg-red-700 cursor-pointer ml-2">
                             Delete
                         </button>
 
                     </form>
+
                 </td>
             </tr>
         `;

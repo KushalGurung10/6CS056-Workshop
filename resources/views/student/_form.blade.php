@@ -21,7 +21,9 @@ $student = $student ?? new \App\Models\Student();
 <x-form-textarea
     name="address"
     label="Address"
-    :value="$student->address" />
+    :value="$student->address"
+    rows="4"
+    placeholder="Enter student address..." />
 
 <x-form-input
     name="date_of_birth"

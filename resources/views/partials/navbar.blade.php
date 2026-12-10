@@ -1,49 +1,56 @@
-<nav class="navbar">
+<nav class="bg-gray-900 text-white px-4 py-4">
 
-    <a href="{{ url('/') }}" class="brand">
-        Training Institute
-    </a>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
 
-    <div>
-
-        @guest
-
-        <a href="{{ route('register') }}"
-            class="{{ request()->routeIs('register') ? 'active' : '' }}">
-            Register
+        <a href="{{ url('/') }}"
+            class="text-xl font-bold hover:text-blue-300">
+            Training Institute
         </a>
 
-        <a href="{{ route('login') }}"
-            class="{{ request()->routeIs('login') ? 'active' : '' }}">
-            Login
-        </a>
+        <div class="flex flex-col md:flex-row items-center gap-3">
 
-        @endguest
+            @guest
 
-        @auth
+            <a href="{{ route('register') }}"
+                class="px-4 py-2 rounded hover:bg-gray-700 {{ request()->routeIs('register') ? 'bg-blue-600 text-white' : '' }}">
+                Register
+            </a>
 
-        <a href="{{ route('students.index') }}"
-            class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
-            Students
-        </a>
+            <a href="{{ route('login') }}"
+                class="px-4 py-2 rounded hover:bg-gray-700 {{ request()->routeIs('login') ? 'bg-blue-600 text-white' : '' }}">
+                Login
+            </a>
 
-        <a href="{{ route('courses.index') }}"
-            class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
-            Courses
-        </a>
+            @endguest
 
-        <form action="{{ route('logout') }}"
-            method="POST"
-            style="display: inline;"
-            onsubmit="return confirm('Are you sure you want to log out?');">
+            @auth
 
-            @csrf
+            <a href="{{ route('students.index') }}"
+                class="px-4 py-2 rounded hover:bg-gray-700 {{ request()->routeIs('students.*') ? 'bg-blue-600 text-white' : '' }}">
+                Students
+            </a>
 
-            <button type="submit">Log Out</button>
+            <a href="{{ route('courses.index') }}"
+                class="px-4 py-2 rounded hover:bg-gray-700 {{ request()->routeIs('courses.*') ? 'bg-blue-600 text-white' : '' }}">
+                Courses
+            </a>
 
-        </form>
+            <form action="{{ route('logout') }}"
+                method="POST"
+                onsubmit="return confirm('Are you sure you want to log out?');">
 
-        @endauth
+                @csrf
+
+                <button type="submit"
+                    class="px-4 py-2 rounded hover:bg-red-700 bg-red-600 text-white cursor-pointer">
+                    Log Out
+                </button>
+
+            </form>
+
+            @endauth
+
+        </div>
 
     </div>
 
