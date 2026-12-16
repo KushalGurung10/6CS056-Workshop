@@ -4,35 +4,93 @@
 
 @section('content')
 
-<h2>Login</h2>
+<!-- Centre the login panel -->
+<div class="min-h-[60vh] flex items-center justify-center py-8">
 
-@if ($errors->any())
-<div style="color: red;">
-    @foreach ($errors->all() as $error)
-    <p>{{ $error }}</p>
-    @endforeach
+    <!-- Login white panel -->
+    <div class="w-full max-w-md bg-white border border-gray-200 rounded-xl shadow-sm p-5 sm:p-8">
+
+        <!-- Heading -->
+        <h2 class="text-2xl font-bold text-gray-800 text-center mb-2">
+            Welcome Back
+        </h2>
+
+        <p class="text-gray-500 text-sm text-center mb-6">
+            Login to your Training Institute account.
+        </p>
+
+        <!-- Display validation errors -->
+        @if ($errors->any())
+        <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+
+            @foreach ($errors->all() as $error)
+            <p class="text-sm">{{ $error }}</p>
+            @endforeach
+
+        </div>
+        @endif
+
+        <!-- Login form -->
+        <form action="{{ route('login') }}" method="POST">
+
+            @csrf
+
+            <!-- Email -->
+            <div class="mb-4">
+
+                <label for="email" class="block mb-1 font-medium text-gray-700">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    required
+                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+
+            </div>
+
+            <!-- Password -->
+            <div class="mb-5">
+
+                <label for="password" class="block mb-1 font-medium text-gray-700">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+
+            </div>
+
+            <!-- Submit button -->
+            <button
+                type="submit"
+                class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 cursor-pointer font-medium">
+                Login
+            </button>
+
+        </form>
+
+        <!-- Register link -->
+        <p class="text-center text-sm text-gray-600 mt-6">
+
+            Don't have an account?
+
+            <a href="{{ route('register') }}"
+                class="text-blue-600 font-medium hover:text-blue-800 hover:underline">
+                Register
+            </a>
+
+        </p>
+
+    </div>
+
 </div>
-@endif
-
-<form action="{{ route('login') }}" method="POST">
-    @csrf
-
-    <div class="form-group">
-        <label>Email</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
-    </div>
-
-    <div class="form-group">
-        <label>Password</label>
-        <input type="password" name="password" required>
-    </div>
-
-    <button type="submit" class="btn">Login</button>
-</form>
-
-<p>
-    Don't have an account?
-    <a href="{{ route('register') }}">Register</a>
-</p>
 
 @endsection

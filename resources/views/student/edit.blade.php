@@ -4,24 +4,48 @@
 
 @section('content')
 
-<h1>Edit Student</h1>
+<div class="w-full max-w-2xl mx-auto">
 
-<form action="{{ route('students.update', $student) }}" method="POST">
+    <!-- White form panel -->
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6">
 
-    @csrf
+        <!-- Page heading -->
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">
+            Edit Student
+        </h1>
 
-    @method('PUT')
+        <p class="text-sm text-gray-500 mb-6">
+            Update the information of this student.
+        </p>
 
-    @include('student._form')
+        <!-- Student update form -->
+        <form action="{{ route('students.update', $student) }}" method="POST">
 
-    <button type="submit" class="btn">
-        Update Student
-    </button>
+            @csrf
 
-    <a href="{{ route('students.show', $student) }}">
-        Cancel
-    </a>
+            @method('PUT')
 
-</form>
+            @include('student._form')
+
+            <!-- Form buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 mt-6">
+
+                <a href="{{ route('students.show', $student) }}"
+                    class="w-full sm:w-auto text-center bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                    class="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 cursor-pointer">
+                    Update Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
 @endsection

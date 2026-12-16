@@ -4,10 +4,26 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 // Public homepage
 Route::get('/', function () {
     return view('welcome');
+});
+
+// Check whether the user is still logged in
+// Check whether the user is logged in
+Route::get('/session-status', function () {
+
+    if (Auth::guard('web')->check()) {
+        return response()->json([
+            'authenticated' => true
+        ]);
+    }
+
+    return response()->json([
+        'authenticated' => false
+    ], 401);
 });
 
 // Routes for guests (not logged in)
@@ -27,11 +43,8 @@ Route::middleware('guest')->group(function () {
 // Routes for logged-in users
 Route::middleware('auth')->group(function () {
 
-
-    Route::get(
-        "courses/search",
-        [CourseController::class, "search"]
-    )->name("courses.search");
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
 
     Route::resource('courses', CourseController::class);
 
@@ -40,5 +53,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/students/data', [StudentController::class, 'data'])
         ->name('students.data');
+
     Route::resource('students', StudentController::class);
 });

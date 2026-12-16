@@ -25,7 +25,8 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect('/courses');
+            return redirect('/courses')
+                ->with('success', 'Logged in successfully!');
         }
 
         return back()->withErrors([
@@ -58,7 +59,8 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect('/courses');
+        return redirect('/courses')
+            ->with('success', 'Account created successfully!');
     }
 
     // Handle logout
@@ -69,6 +71,8 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect()
+            ->route('login')
+            ->with('success', 'Logged out successfully!');
     }
 }

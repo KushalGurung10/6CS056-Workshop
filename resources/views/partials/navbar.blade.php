@@ -35,18 +35,28 @@
                 Courses
             </a>
 
-            <form action="{{ route('logout') }}"
+
+            <form
+                action="{{ route('logout') }}"
                 method="POST"
-                onsubmit="return confirm('Are you sure you want to log out?');">
+                data-confirm="true"
+                data-confirm-title="Log Out?"
+                data-confirm-message="Are you sure you want to log out of your account?"
+                data-confirm-action="Yes, Log Out"
+                data-confirm-variant="danger">
 
                 @csrf
 
-                <button type="submit"
+                <button
+                    type="submit"
                     class="px-4 py-2 rounded hover:bg-red-700 bg-red-600 text-white cursor-pointer">
+
                     Log Out
+
                 </button>
 
             </form>
+
 
             @endauth
 

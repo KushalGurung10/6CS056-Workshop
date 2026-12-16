@@ -4,22 +4,46 @@
 
 @section('content')
 
-<h1>Create Student</h1>
+<div class="w-full max-w-2xl mx-auto">
 
-<form action="{{ route('students.store') }}" method="POST">
+    <!-- White form panel -->
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6">
 
-    @csrf
+        <!-- Page heading -->
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">
+            Create Student
+        </h1>
 
-    @include('student._form')
+        <p class="text-sm text-gray-500 mb-6">
+            Enter the details to register a new student.
+        </p>
 
-    <button type="submit" class="btn">
-        Create Student
-    </button>
+        <!-- Student form -->
+        <form action="{{ route('students.store') }}" method="POST">
 
-    <a href="{{ route('students.index') }}">
-        Cancel
-    </a>
+            @csrf
 
-</form>
+            @include('student._form')
+
+            <!-- Form buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 mt-6">
+
+                <a href="{{ route('students.index') }}"
+                    class="w-full sm:w-auto text-center bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                    class="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 cursor-pointer">
+                    Create Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
 @endsection
