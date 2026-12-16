@@ -2,10 +2,9 @@
 
     <div class="flex flex-col md:flex-row items-center justify-between gap-4">
 
-        <a href="{{ url('/') }}"
-            class="text-xl font-bold hover:text-blue-300">
+        <p class="text-xl font-bold hover:text-blue-300 cursor-pointer transition-colors duration-200 select-none">
             Training Institute
-        </a>
+        </p>
 
         <div class="flex flex-col md:flex-row items-center gap-3">
 

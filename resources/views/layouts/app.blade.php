@@ -17,7 +17,12 @@
 
 <body class="min-h-screen flex flex-col bg-gray-50">
 
-    @include('partials.navbar')
+    <!-- Sticky Header -->
+    <div class="sticky top-0 z-50 bg-white shadow-sm">
+
+        @include('partials.navbar')
+
+    </div>
 
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
 
